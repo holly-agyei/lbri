@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "DM Serif Display", serif;
+  --font-sans: "DM Sans", sans-serif;
+}
+
+@layer base {
+  :root {
+    --white: #ffffff;
+    --bg: #f8f9fb;
+    --bg2: #f2f4f8;
+    --border: #e2e6ef;
+    --text: #0d1117;
+    --text2: #5a6478;
+    --text3: #9aa3b4;
+    --green: #1a9e5e;
+    --green-light: #e8f7f0;
+    --green-mid: #b4e8cf;
+    --yellow: #e8a020;
+    --yellow-light: #fef5e6;
+    --red: #dc3d4b;
+    --red-light: #fdedef;
+    --blue: #2563eb;
+    --blue-light: #eff4ff;
+    --purple: #7c3aed;
+    --purple-light: #f3f0ff;
+    --radius: 14px;
+    --shadow: 0 2px 16px rgba(0,0,0,0.07);
+    --shadow-lg: 0 8px 40px rgba(0,0,0,0.12);
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, .display-font {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-[var(--green)] text-white px-6 py-3 rounded-[8px] font-semibold transition-all duration-200 hover:translate-y-[-1px] hover:shadow-[0_4px_12px_rgba(26,158,94,0.3)];
+  }
+
+  .btn-secondary {
+    @apply border border-[var(--border)] bg-white text-[var(--text2)] px-6 py-3 rounded-[8px] font-semibold transition-all duration-200 hover:bg-[var(--bg2)];
+  }
+
+  .card {
+    @apply bg-white border border-[var(--border)] rounded-[var(--radius)] shadow-[var(--shadow)] p-6 transition-all duration-200;
+  }
+
+  .badge {
+    @apply px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider;
+  }
+
+  .badge-green {
+    @apply bg-[var(--green-light)] text-[var(--green)] border border-[var(--green-mid)];
+  }
+
+  .badge-yellow {
+    @apply bg-[var(--yellow-light)] text-[var(--yellow)] border border-[var(--yellow)];
+  }
+
+  .badge-red {
+    @apply bg-[var(--red-light)] text-[var(--red)] border border-[var(--red)];
+  }
+
+  .badge-blue {
+    @apply bg-[var(--blue-light)] text-[var(--blue)] border border-[var(--blue)];
+  }
+
+  .badge-purple {
+    @apply bg-[var(--purple-light)] text-[var(--purple)] border border-[var(--purple)];
+  }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-custom {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.25s ease forwards;
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-modal-in {
+  animation: modalIn 0.22s ease forwards;
+}

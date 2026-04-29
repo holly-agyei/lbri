@@ -1,0 +1,5 @@
+{
+  "name": "LBRI Platform",
+  "description": "Lafourche Business Recovery Initiative. Connecting local small businesses to the $183B federal contract market to restore economic health in Lafourche Parish.",
+  "requestFramePermissions": ["geolocation"]
+}
