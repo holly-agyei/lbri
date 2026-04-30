@@ -1,8 +1,17 @@
 import { GoogleGenAI } from "@google/genai";
 
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
+
+const getClient = () => {
+  if (!apiKey) {
+    throw new Error('Missing Gemini API key. Set VITE_GEMINI_API_KEY in .env.local.');
+  }
+
+  return new GoogleGenAI({ apiKey });
+};
 
 export const getGeminiResponse = async (history: { role: string, parts: { text: string }[] }[], message: string, profile?: any) => {
+  const ai = getClient();
   const profileContext = profile ? `
 The user's business profile:
 - Business Name: ${profile.businessName}
@@ -27,6 +36,7 @@ The user's business profile:
 };
 
 export const generateGrantImage = async (prompt: string, size: "1K" | "2K" | "4K" = "1K") => {
+  const ai = getClient();
   const response = await ai.models.generateContent({
     model: 'gemini-3.1-flash-image-preview',
     contents: {

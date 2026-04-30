@@ -67,11 +67,153 @@ const RFP_ICONS: Record<string, any> = {
   '5': Wind,
   '6': Waves,
   '7': Droplets,
-  '8': Plane
+  '8': Plane,
+  '9': HardHat,
+  '10': Building2,
+  '11': Zap,
+  '12': Shield,
+};
+
+const FALLBACK_CARD_IMAGE = 'https://images.unsplash.com/photo-1718314786551-798f1398a7b1?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8c2hpcHlhcmR8ZW58MHx8MHx8fDA%3D&ixlib=rb-4.1.0&q=60&w=3000';
+
+const PROFILE_PHOTOS: Record<string, string> = {
+  'David Holy': 'https://randomuser.me/api/portraits/med/men/75.jpg',
+  'Bayou Marine Fabrication LLC': 'https://randomuser.me/api/portraits/med/men/75.jpg',
+  'Thibodaux Construction LLC': 'https://randomuser.me/api/portraits/med/men/52.jpg',
+  'Gulf Coast Electric LLC': 'https://randomuser.me/api/portraits/med/men/44.jpg',
+  'Lafourche Logistics Corp': 'https://randomuser.me/api/portraits/med/women/68.jpg',
+  'Offshore Supply Partners': 'https://randomuser.me/api/portraits/med/men/36.jpg',
+  'South Delta Safety LLC': 'https://randomuser.me/api/portraits/med/men/41.jpg',
+  'Marcus Rivera': 'https://randomuser.me/api/portraits/med/men/32.jpg',
+  'Sarah Baker': 'https://randomuser.me/api/portraits/med/women/44.jpg',
+  'Priya Sharma': 'https://randomuser.me/api/portraits/med/women/63.jpg',
+  'Deja Morrison': 'https://randomuser.me/api/portraits/med/women/79.jpg',
+};
+
+const getProfilePhoto = (name: string) =>
+  PROFILE_PHOTOS[name] || 'https://randomuser.me/api/portraits/med/lego/1.jpg';
+
+const RFP_VISUALS: Record<string, { image: string; accent: string; eyebrow: string; note: string; imagePosition?: string }> = {
+  '1': {
+    image: 'https://images.unsplash.com/photo-1562767798-5aaf73d80c18?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8d2V0bGFuZHN8ZW58MHx8MHx8fDA%3D&ixlib=rb-4.1.0&q=60&w=3000',
+    accent: '#0f766e',
+    eyebrow: 'Coastal Barrier',
+    note: 'High resilience priority',
+    imagePosition: 'center 56%',
+  },
+  '2': {
+    image: 'https://images.unsplash.com/photo-1718314786551-798f1398a7b1?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8c2hpcHlhcmR8ZW58MHx8MHx8fDA%3D&ixlib=rb-4.1.0&q=60&w=3000',
+    accent: '#1d4ed8',
+    eyebrow: 'Port Expansion',
+    note: 'Marine berth works',
+    imagePosition: 'center 58%',
+  },
+  '3': {
+    image: 'https://images.unsplash.com/photo-1647334881529-e579d0c5f5b4?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fHNoaXB5YXJkfGVufDB8fDB8fHww&ixlib=rb-4.1.0&q=60&w=3000',
+    accent: '#0f172a',
+    eyebrow: 'Defense Fabrication',
+    note: 'Precision systems package',
+    imagePosition: 'center 42%',
+  },
+  '4': {
+    image: 'https://images.unsplash.com/photo-1566818421132-700d4b3ceeb7?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fHdldGxhbmRzfGVufDB8fDB8fHww&ixlib=rb-4.1.0&q=60&w=3000',
+    accent: '#9a3412',
+    eyebrow: 'Marsh Recovery',
+    note: 'Public works support',
+    imagePosition: 'center 52%',
+  },
+  '5': {
+    image: 'https://images.unsplash.com/photo-1706637839992-ccec411d4cbf?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTR8fHNoaXB5YXJkfGVufDB8fDB8fHww&ixlib=rb-4.1.0&q=60&w=3000',
+    accent: '#7c3aed',
+    eyebrow: 'Energy Transition',
+    note: 'Private terminal buildout',
+    imagePosition: 'center 48%',
+  },
+  '6': {
+    image: 'https://images.unsplash.com/photo-1466779561253-0a08336ba2ab?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fHNoaXB5YXJkfGVufDB8fDB8fHww&ixlib=rb-4.1.0&q=60&w=3000',
+    accent: '#1d4ed8',
+    eyebrow: 'Jetty Reinforcement',
+    note: 'Federal coastal scope',
+    imagePosition: 'center 62%',
+  },
+  '7': {
+    image: 'https://images.unsplash.com/photo-1561702469-c4239ced3f47?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8c2hpcHlhcmR8ZW58MHx8MHx8fDA%3D&ixlib=rb-4.1.0&q=60&w=3000',
+    accent: '#047857',
+    eyebrow: 'Utilities Modernization',
+    note: 'Parish infrastructure refresh',
+    imagePosition: 'center 50%',
+  },
+  '8': {
+    image: 'https://images.unsplash.com/photo-1763149191834-471c980404f6?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=80&w=1200',
+    accent: '#475569',
+    eyebrow: 'Aviation Works',
+    note: 'Coast Guard helidecks',
+    imagePosition: 'center 68%',
+  },
+  '9': {
+    image: 'https://images.unsplash.com/photo-1561702469-c4239ced3f47?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8c2hpcHlhcmR8ZW58MHx8MHx8fDA%3D&ixlib=rb-4.1.0&q=60&w=3000',
+    accent: '#0f766e',
+    eyebrow: 'Canal Gates',
+    note: 'Storm-control fabrication',
+    imagePosition: 'center 56%',
+  },
+  '10': {
+    image: 'https://images.unsplash.com/photo-1718314786551-798f1398a7b1?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8c2hpcHlhcmR8ZW58MHx8MHx8fDA%3D&ixlib=rb-4.1.0&q=60&w=3000',
+    accent: '#b45309',
+    eyebrow: 'Emergency Housing',
+    note: 'Disaster recovery response',
+    imagePosition: 'center 52%',
+  },
+  '11': {
+    image: 'https://images.unsplash.com/photo-1626315869436-d6781ba69d6e?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8aG9zcGl0YWwlMjBleHRlcmlvcnxlbnwwfHwwfHx8MA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000',
+    accent: '#be123c',
+    eyebrow: 'Clinic Resilience',
+    note: 'Healthcare retrofit',
+    imagePosition: 'center 46%',
+  },
+  '12': {
+    image: 'https://images.unsplash.com/photo-1647334881529-e579d0c5f5b4?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fHNoaXB5YXJkfGVufDB8fDB8fHww&ixlib=rb-4.1.0&q=60&w=3000',
+    accent: '#4338ca',
+    eyebrow: 'Harbor Stabilization',
+    note: 'Bulkhead resilience phase',
+    imagePosition: 'center 58%',
+  },
 };
 
 // --- Types ---
-type Screen = 'onboarding' | 'dashboard' | 'fractional_rfp' | 'bid_readiness' | 'tracker';
+type Screen = 'onboarding' | 'dashboard' | 'rfp_detail' | 'fractional_rfp' | 'bid_readiness' | 'tracker';
+type DashboardFilter = 'All' | 'Federal' | 'State' | 'Local' | 'Private';
+
+const DASHBOARD_FILTERS: DashboardFilter[] = ['All', 'Federal', 'State', 'Local', 'Private'];
+
+const NAV_ITEMS: { screen: Screen; label: string; icon: any }[] = [
+  { screen: 'onboarding', label: 'Company Profile', icon: Plus },
+  { screen: 'dashboard', label: 'RFP Matches', icon: FileText },
+  { screen: 'fractional_rfp', label: 'Fractional RFP', icon: Briefcase },
+  { screen: 'bid_readiness', label: 'Bid Readiness', icon: LayoutDashboard },
+  { screen: 'tracker', label: 'Pipeline Tracker', icon: Map },
+];
+
+const parseCurrency = (value: string) => Number(value.replace(/[$,]/g, ''));
+
+const formatCompactCurrency = (value: number) =>
+  new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    notation: 'compact',
+    maximumFractionDigits: 1,
+  }).format(value);
+
+const parseDeadline = (value: string) => new Date(value);
+
+const formatDeadline = (value: string) =>
+  new Intl.DateTimeFormat('en-US', {
+    month: 'short',
+    day: 'numeric',
+  }).format(parseDeadline(value));
+
+const shortenText = (value: string, maxLength: number) =>
+  value.length <= maxLength ? value : `${value.slice(0, maxLength).trimEnd()}...`;
 
 const Logo = ({ size = 'md', showBg = false }: { size?: 'sm' | 'md' | 'lg', showBg?: boolean }) => {
   const scale = size === 'sm' ? 0.5 : size === 'md' ? 0.75 : 1;
@@ -230,6 +372,46 @@ const RFPS = [
     deadline: 'Aug 15, 2026',
     tags: ['Federal', 'Aviation'],
     description: 'Heavy-duty steel mesh replacement and structural validation of marine helidecks across Area 7 stations.'
+  },
+  {
+    id: '9',
+    name: 'Houma Navigation Canal Gate Fabrication',
+    org: 'Louisiana DOTD',
+    amount: '$1,780,000',
+    match: 88,
+    deadline: 'Jun 28, 2026',
+    tags: ['State', 'Infrastructure'],
+    description: 'Fabrication of corrosion-resistant canal gates and mounting hardware for storm surge control upgrades.'
+  },
+  {
+    id: '10',
+    name: 'FEMA Region 6 Emergency Housing Modules',
+    org: 'FEMA Region 6',
+    amount: '$2,950,000',
+    match: 84,
+    deadline: 'Jul 8, 2026',
+    tags: ['Federal', 'Disaster Recovery'],
+    description: 'Manufacture and staged deployment of modular recovery units supporting post-storm housing operations.'
+  },
+  {
+    id: '11',
+    name: 'Bayou Health Clinic Backup Power Retrofit',
+    org: 'Lafourche Community Health',
+    amount: '$540,000',
+    match: 79,
+    deadline: 'Aug 22, 2026',
+    tags: ['Private', 'Healthcare'],
+    description: 'Electrical retrofit, generator pads, and structural reinforcement for resilient community clinic operations.'
+  },
+  {
+    id: '12',
+    name: 'Leeville Harbor Bulkhead Stabilization',
+    org: 'Greater Lafourche Port Commission',
+    amount: '$1,120,000',
+    match: 90,
+    deadline: 'Sep 12, 2026',
+    tags: ['Local', 'Marine'],
+    description: 'Bulkhead stabilization, anchor systems, and dock-edge steel fabrication for harbor resilience improvements.'
   }
 ];
 
@@ -257,14 +439,14 @@ const Badge = ({ children, variant = 'green', className = '' }: { children: Reac
 const NavTab = ({ active, label, onClick, icon: Icon }: { active: boolean, label: string, onClick: () => void, icon: any }) => (
   <button 
     onClick={onClick}
-    className={`flex items-center gap-2 px-4 py-2 rounded-full font-medium transition-all duration-200 ${
+    className={`group flex items-center gap-2.5 whitespace-nowrap rounded-full border px-4 py-2.5 text-sm font-semibold transition-[background-color,border-color,color,box-shadow] duration-200 ${
       active 
-        ? 'bg-[var(--green)] text-white shadow-[0_4px_12px_rgba(26,158,94,0.2)]' 
-        : 'text-[var(--text2)] hover:bg-[var(--bg2)]'
+        ? 'border-[var(--green)] bg-[var(--green)] text-white shadow-[0_4px_12px_rgba(26,158,94,0.2)]' 
+        : 'border-slate-200 bg-white text-[var(--text2)] hover:border-slate-300 hover:bg-slate-50 hover:text-slate-700'
     }`}
   >
-    <Icon size={18} />
-    <span className="hidden md:inline">{label}</span>
+    <Icon size={17} className={active ? 'text-white' : 'text-slate-500 transition-colors group-hover:text-slate-700'} />
+    <span className="hidden whitespace-nowrap md:inline">{label}</span>
   </button>
 );
 
@@ -322,8 +504,11 @@ export default function App() {
   const [user, setUser] = useState<MockUser | null>(null);
   const [isAuthReady, setIsAuthReady] = useState(false);
   const [currentScreen, setCurrentScreen] = useState<Screen>('onboarding');
+  const [selectedRfp, setSelectedRfp] = useState<(typeof RFPS)[number] | null>(RFPS[0]);
+  const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   const [onboardingStep, setOnboardingStep] = useState(1);
   const [profile, setProfile] = useState<BusinessProfile>(INITIAL_PROFILE);
+  const [dashboardFilter, setDashboardFilter] = useState<DashboardFilter>('All');
   const [isChatOpen, setIsChatOpen] = useState(false);
   const [chatHistory, setChatHistory] = useState<ChatMessage[]>([]);
   const [activeModal, setActiveModal] = useState<string | null>(null);
@@ -354,6 +539,69 @@ export default function App() {
     { name: 'WBE_Certification_2024.pdf', size: '1.2 MB' },
     { name: 'Business_Plan_2024.pdf', size: '2.8 MB' }
   ]);
+  const filteredRfps = RFPS.filter((rfp) => dashboardFilter === 'All' || rfp.tags.includes(dashboardFilter));
+  const dashboardPreviewRfps = filteredRfps.slice(0, 9);
+  const hiddenDashboardCount = Math.max(filteredRfps.length - dashboardPreviewRfps.length, 0);
+  const rfpsSortedByDeadline = [...RFPS].sort((a, b) => parseDeadline(a.deadline).getTime() - parseDeadline(b.deadline).getTime());
+  const totalMatchedValue = RFPS.reduce((sum, rfp) => sum + parseCurrency(rfp.amount), 0);
+  const highFitMatches = RFPS.filter((rfp) => rfp.match >= 90).length;
+  const bidReadyCount = RFPS.filter((rfp) => rfp.match >= 85).length;
+  const consortiumLeadCount = RFPS.filter((rfp) => parseCurrency(rfp.amount) >= 1000000).length;
+  const upcomingDeadlines = rfpsSortedByDeadline.slice(0, 4);
+  const partnershipOpportunities = RFPS.filter((rfp) => rfp.match >= 80 && parseCurrency(rfp.amount) >= 1000000).slice(0, 3);
+  const selectedRfpVisual = selectedRfp
+    ? (RFP_VISUALS[selectedRfp.id] || {
+        image: FALLBACK_CARD_IMAGE,
+        accent: '#0f172a',
+        eyebrow: 'Opportunity',
+        note: 'Active procurement',
+        imagePosition: 'center',
+      })
+    : null;
+  const openRfpDetail = (rfp: (typeof RFPS)[number]) => {
+    setSelectedRfp(rfp);
+    setCurrentScreen('rfp_detail');
+  };
+  const trackerColumns = [
+    {
+      id: 'specs',
+      title: 'Gathering Specs',
+      dotColor: 'bg-slate-300',
+      cards: [
+        { rfp: RFPS[0], compliance: 48, footer: 'Due Jul 15' },
+        { rfp: RFPS[1], compliance: 12, footer: 'Due Sep 15' },
+      ],
+    },
+    {
+      id: 'submitted',
+      title: 'Bid Submitted',
+      dotColor: 'bg-blue-500',
+      cards: [
+        { rfp: RFPS[9], status: 'PENDING', statusColor: 'text-blue-600 bg-blue-50 border-blue-200', footer: 'Bid May 10' },
+        { rfp: RFPS[11], status: 'PENDING', statusColor: 'text-blue-600 bg-blue-50 border-blue-200', footer: 'Bid Feb 28' },
+      ],
+    },
+    {
+      id: 'review',
+      title: 'Under Review',
+      dotColor: 'bg-indigo-500',
+      cards: [
+        { rfp: RFPS[3], status: 'INTERVIEW SCHEDULED', statusColor: 'text-indigo-600 bg-indigo-50 border-indigo-200', footer: 'Board Review' },
+      ],
+    },
+    {
+      id: 'awarded',
+      title: 'Term Awarded',
+      dotColor: 'bg-emerald-500',
+      cards: [
+        { rfp: RFPS[6], status: 'AWARDED', statusColor: 'text-emerald-600 bg-emerald-50 border-emerald-200', hasCheck: true, footer: 'Awarded Mar 8' },
+      ],
+    },
+  ];
+
+  useEffect(() => {
+    setIsMobileNavOpen(false);
+  }, [currentScreen]);
 
   useEffect(() => {
     const unsubscribe = onAuthStateChangedMock((u) => {
@@ -572,7 +820,7 @@ export default function App() {
                 <div className="absolute inset-0 bg-gradient-to-t from-white/20 to-transparent pointer-events-none"></div>
               </div>
               {/* Floating elements */}
-              <div className="absolute -top-6 -right-6 bg-white p-4 rounded-2xl shadow-xl border border-[var(--border)] z-20 animate-bounce-slow">
+              <div className="absolute -top-4 right-0 z-20 rounded-2xl border border-[var(--border)] bg-white p-4 shadow-xl md:-top-6 md:-right-6">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 bg-[var(--green-light)] rounded-full flex items-center justify-center text-[var(--green)]">
                     <DollarSign size={20} />
@@ -685,31 +933,91 @@ export default function App() {
     <ErrorBoundary>
       <div className="min-h-screen bg-slate-50 pb-20">
         {/* Navigation */}
-      <nav className="fixed top-0 left-0 right-0 h-[60px] bg-white/80 backdrop-blur-md border-b border-[var(--border)] z-50 px-6 flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <Logo size="sm" />
-        </div>
+        <nav className="fixed top-0 left-0 right-0 z-50 border-b border-[var(--border)] bg-white/88 backdrop-blur-md">
+          <div className="mx-auto flex h-[68px] max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-8">
+            <div className="flex items-center gap-2 sm:gap-3">
+              <button
+                onClick={() => setIsMobileNavOpen((open) => !open)}
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-white text-[var(--text2)] lg:hidden"
+                aria-label="Toggle navigation"
+              >
+                {isMobileNavOpen ? <X size={18} /> : <Menu size={18} />}
+              </button>
+              <Logo size="sm" />
+            </div>
 
-        <div className="hidden lg:flex items-center gap-2">
-          <NavTab active={currentScreen === 'onboarding'} label="Company Profile" icon={Plus} onClick={() => setCurrentScreen('onboarding')} />
-          <NavTab active={currentScreen === 'dashboard'} label="RFP Matches" icon={Search} onClick={() => setCurrentScreen('dashboard')} />
-          <NavTab active={currentScreen === 'fractional_rfp'} label="Fractional RFP" icon={Briefcase} onClick={() => setCurrentScreen('fractional_rfp')} />
-          <NavTab active={currentScreen === 'bid_readiness'} label="Bid Readiness" icon={LayoutDashboard} onClick={() => setCurrentScreen('bid_readiness')} />
-          <NavTab active={currentScreen === 'tracker'} label="Pipeline Tracker" icon={Map} onClick={() => setCurrentScreen('tracker')} />
-        </div>
+            <div className="hidden lg:flex items-center gap-2">
+              {NAV_ITEMS.map((item) => (
+                <NavTab
+                  key={item.screen}
+                  active={currentScreen === item.screen}
+                  label={item.label}
+                  icon={item.icon}
+                  onClick={() => setCurrentScreen(item.screen)}
+                />
+              ))}
+            </div>
 
-        <div className="flex items-center gap-3">
-          <div className="text-right hidden sm:block">
-            <div className="text-sm font-bold">{profile.businessName}</div>
-            <div className="text-[10px] text-[var(--text3)] uppercase tracking-widest font-bold">MBE Certified</div>
+            <div className="flex items-center gap-2 sm:gap-3">
+              <div className="text-right hidden md:block">
+                <div className="text-sm font-bold">{profile.businessName}</div>
+                <div className="text-[10px] text-[var(--text3)] uppercase tracking-widest font-bold">MBE Certified</div>
+              </div>
+              <button
+                onClick={logOut}
+                className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-white bg-slate-200 shadow-sm transition-transform hover:scale-[1.02]"
+              >
+                <img
+                  src={getProfilePhoto(profile.founderName)}
+                  alt={profile.founderName}
+                  className="h-full w-full object-cover"
+                  loading="lazy"
+                />
+              </button>
+            </div>
           </div>
-          <button onClick={logOut} className="w-10 h-10 rounded-full bg-gradient-to-br from-[var(--green)] to-[var(--blue)] text-white flex items-center justify-center font-bold shadow-sm hover:scale-105 transition-transform">
-            SB
-          </button>
-        </div>
-      </nav>
+        </nav>
 
-      <main className="pt-[100px] px-6">
+        <AnimatePresence>
+          {isMobileNavOpen && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-x-0 top-[68px] z-40 bg-black/15 px-4 pb-4 pt-3 lg:hidden"
+              onClick={() => setIsMobileNavOpen(false)}
+            >
+              <div
+                className="mx-auto max-w-[1440px] rounded-[20px] border border-[var(--border)] bg-white p-3 shadow-[var(--shadow-lg)]"
+                onClick={(event) => event.stopPropagation()}
+              >
+                <div className="grid grid-cols-1 gap-2">
+                  {NAV_ITEMS.map((item) => {
+                    const Icon = item.icon;
+                    const active = currentScreen === item.screen;
+
+                    return (
+                      <button
+                        key={item.screen}
+                        onClick={() => setCurrentScreen(item.screen)}
+                        className={`flex items-center gap-3 rounded-2xl px-4 py-3 text-left text-sm font-semibold transition-colors ${
+                          active
+                            ? 'bg-[var(--green)] text-white'
+                            : 'bg-[var(--bg)] text-[var(--text2)] hover:bg-[var(--bg2)]'
+                        }`}
+                      >
+                        <Icon size={18} />
+                        <span>{item.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <main className="px-4 pt-[92px] sm:px-6 sm:pt-[100px] lg:px-8">
         <AnimatePresence mode="wait">
           {currentScreen === 'onboarding' && (
             <motion.div 
@@ -869,9 +1177,9 @@ export default function App() {
                     </div>
                   </div>
 
-                  <div className="flex justify-center gap-4">
-                    <button onClick={() => setOnboardingStep(1)} className="btn-secondary px-8">Back</button>
-                    <button onClick={() => setOnboardingStep(3)} className="btn-primary px-12">Next: Documents →</button>
+                  <div className="flex flex-col justify-center gap-4 sm:flex-row">
+                    <button onClick={() => setOnboardingStep(1)} className="btn-secondary w-full px-8 sm:w-auto">Back</button>
+                    <button onClick={() => setOnboardingStep(3)} className="btn-primary w-full px-12 sm:w-auto">Next: Documents →</button>
                   </div>
                 </motion.div>
               )}
@@ -890,7 +1198,7 @@ export default function App() {
                   <div className="space-y-4">
                     <div 
                       onClick={handleUpload}
-                      className="border-2 border-dashed border-[var(--border)] rounded-2xl p-12 text-center space-y-2 cursor-pointer hover:bg-[var(--bg2)] transition-colors"
+                      className="space-y-2 rounded-2xl border-2 border-dashed border-[var(--border)] p-8 text-center transition-colors hover:bg-[var(--bg2)] cursor-pointer sm:p-12"
                     >
                       <div className="w-12 h-12 bg-[var(--bg2)] rounded-full flex items-center justify-center mx-auto text-[var(--text3)]">
                         <Upload size={24} />
@@ -915,9 +1223,9 @@ export default function App() {
                     </div>
                   </div>
 
-                  <div className="flex justify-center gap-4">
-                    <button onClick={() => setOnboardingStep(2)} className="btn-secondary px-8">Back</button>
-                    <button onClick={() => setCurrentScreen('dashboard')} className="btn-primary px-12 font-display text-lg">Start Matching RFPs →</button>
+                  <div className="flex flex-col justify-center gap-4 sm:flex-row">
+                    <button onClick={() => setOnboardingStep(2)} className="btn-secondary w-full px-8 sm:w-auto">Back</button>
+                    <button onClick={() => setCurrentScreen('dashboard')} className="btn-primary w-full px-12 font-display text-lg sm:w-auto">Start Matching RFPs →</button>
                   </div>
                 </motion.div>
               )}
@@ -930,146 +1238,478 @@ export default function App() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="max-w-[1200px] mx-auto space-y-12"
+              className="mx-auto max-w-[1080px] space-y-3"
             >
-              <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
-                <div className="space-y-2">
-                  <h1 className="text-4xl font-display">Welcome back, {profile.founderName}</h1>
-                  <p className="text-[var(--text2)]">We've found <span className="text-[var(--green)] font-bold">12 new RFP matches</span> in Lafourche Parish today.</p>
+              <div className="rounded-[22px] border border-[var(--border)] bg-[radial-gradient(circle_at_top_right,rgba(20,184,166,0.1),transparent_24%),linear-gradient(180deg,#ffffff_0%,#f9fbff_100%)] p-3 sm:p-4 shadow-sm">
+                <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+                  <div className="min-w-0 space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <div className="inline-flex items-center gap-2 rounded-full border border-[var(--green-mid)] bg-[var(--green-light)] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--green)]">
+                        <Sparkles size={12} />
+                        {RFPS.length} live opportunities
+                      </div>
+                      <div className="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-600">
+                        {dashboardPreviewRfps.length} priority matches
+                      </div>
+                    </div>
+                    <h1 className="text-[1.55rem] font-display leading-none sm:text-[1.85rem]">Welcome back, {profile.founderName}</h1>
+                    <p className="max-w-2xl text-[13px] text-[var(--text2)]">
+                      Compact board first. Full movement stays in the tracker.
+                    </p>
+                  </div>
+                  <div className="flex w-full flex-col gap-2 sm:flex-row sm:flex-wrap lg:w-auto lg:justify-end">
+                    <button onClick={() => setIsSupportOpen(true)} className="btn-secondary flex w-full items-center justify-center gap-2 rounded-full px-3.5 py-2 text-sm sm:w-auto">
+                      <HelpCircle size={15} /> Support
+                    </button>
+                    <button className="btn-secondary flex w-full items-center justify-center gap-2 rounded-full px-3.5 py-2 text-sm sm:w-auto">
+                      <Plus size={15} /> Add Document
+                    </button>
+                    <button onClick={() => setCurrentScreen('tracker')} className="btn-primary flex w-full items-center justify-center gap-2 rounded-full px-4 py-2 text-sm sm:w-auto">
+                      Track Pipeline <ArrowRight size={15} />
+                    </button>
+                  </div>
                 </div>
-                <div className="flex gap-3">
-                  <button onClick={() => setIsSupportOpen(true)} className="btn-secondary flex items-center gap-2">
-                    <HelpCircle size={18} /> Support
-                  </button>
-                  <button className="btn-secondary flex items-center gap-2">
-                    <Plus size={18} /> Add Document
-                  </button>
-                  <button onClick={() => setCurrentScreen('tracker')} className="btn-primary flex items-center gap-2">
-                    Track Applications <ArrowRight size={18} />
-                  </button>
+
+                <div className="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-4">
+                  <div className="rounded-[16px] bg-[linear-gradient(135deg,#119b61_0%,#5fd0a0_100%)] p-2.5 text-white shadow-sm">
+                    <div className="text-[9px] font-bold uppercase tracking-[0.18em] opacity-80">Pipeline</div>
+                    <div className="mt-1 text-lg font-display sm:text-xl">{formatCompactCurrency(totalMatchedValue)}</div>
+                    <div className="text-[10px] opacity-90">All open opportunities</div>
+                  </div>
+                  <div className="rounded-[16px] border border-[#dbeafe] bg-[linear-gradient(135deg,#eff6ff_0%,#ffffff_100%)] p-2.5">
+                    <div className="text-[9px] font-bold uppercase tracking-[0.18em] text-[#2563eb]/70">Bid Ready</div>
+                    <div className="mt-1 text-lg font-display text-[#2563eb] sm:text-xl">{bidReadyCount}</div>
+                    <div className="text-[10px] text-[var(--text2)]">{highFitMatches} at 90%+ fit</div>
+                  </div>
+                  <div className="rounded-[16px] border border-[#ede9fe] bg-[linear-gradient(135deg,#f7f3ff_0%,#ffffff_100%)] p-2.5">
+                    <div className="text-[9px] font-bold uppercase tracking-[0.18em] text-[#7c3aed]/70">Compliance</div>
+                    <div className="mt-1 text-lg font-display text-[#7c3aed] sm:text-xl">92%</div>
+                    <div className="text-[10px] text-[var(--text2)]">Above parish benchmark</div>
+                  </div>
+                  <div className="rounded-[16px] border border-[#fef3c7] bg-[linear-gradient(135deg,#fffbeb_0%,#ffffff_100%)] p-2.5">
+                    <div className="text-[9px] font-bold uppercase tracking-[0.18em] text-[#b45309]/70">Consortium</div>
+                    <div className="mt-1 text-lg font-display text-[#b45309] sm:text-xl">{consortiumLeadCount}</div>
+                    <div className="text-[10px] text-[var(--text2)]">High-value team leads</div>
+                  </div>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="card bg-gradient-to-br from-[var(--green)] to-[var(--green-mid)] text-white border-none">
-                  <div className="text-sm font-bold opacity-80 uppercase tracking-widest mb-4">Matched Contracts</div>
-                  <div className="text-5xl font-display mb-2">$4.1M</div>
-                  <div className="text-xs opacity-90">Across 12 SAM.gov & LaPAC opportunities</div>
-                </div>
-                <div className="card">
-                  <div className="text-sm font-bold text-[var(--text3)] uppercase tracking-widest mb-4">Bid-Ready Now</div>
-                  <div className="text-5xl font-display mb-2 text-[var(--blue)]">4</div>
-                  <div className="text-xs text-[var(--text2)]">Deadlines within 45 days</div>
-                </div>
-                <div className="card">
-                  <div className="text-sm font-bold text-[var(--text3)] uppercase tracking-widest mb-4">Compliance Score</div>
-                  <div className="text-5xl font-display mb-2 text-[var(--purple)]">92%</div>
-                  <div className="text-xs text-[var(--text2)]">XGBoost / SHAP analysis</div>
-                </div>
-              </div>
+              <div className="space-y-3">
+                <div className="rounded-[22px] border border-slate-200 bg-[linear-gradient(180deg,#ffffff_0%,#fbfdff_100%)] p-3.5 shadow-sm">
+                <div className="mx-auto flex w-full flex-col gap-2 lg:flex-row lg:items-end lg:justify-between">
+                  <div className="space-y-1">
+                    <h2 className="text-xl font-display">Top RFP Matches</h2>
+                    <p className="text-[13px] text-[var(--text2)]">Equal-size square cards with shorter copy and faster scan paths.</p>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {DASHBOARD_FILTERS.map((filterOption) => {
+                      const filterCount = filterOption === 'All'
+                        ? RFPS.length
+                        : RFPS.filter((rfp) => rfp.tags.includes(filterOption)).length;
 
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-                <div className="lg:col-span-2 space-y-8">
-                  <div className="flex items-center justify-between">
-                    <h2 className="text-2xl font-display">Recommended for You</h2>
-                    <div className="flex gap-2">
-                      {['All', 'Federal', 'State', 'Private'].map(f => (
-                        <button key={f} className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all ${f === 'All' ? 'bg-[var(--green)] text-white' : 'bg-white border border-[var(--border)] text-[var(--text2)] hover:bg-[var(--bg2)]'}`}>
-                          {f}
+                      return (
+                        <button
+                          key={filterOption}
+                          onClick={() => setDashboardFilter(filterOption)}
+                          className={`flex items-center gap-2 rounded-full px-3 py-2 text-xs font-bold transition-colors ${
+                            dashboardFilter === filterOption
+                              ? 'bg-[var(--green)] text-white shadow-sm'
+                              : 'border border-[var(--border)] bg-white text-[var(--text2)] hover:bg-[var(--bg2)]'
+                          }`}
+                        >
+                          <span>{filterOption}</span>
+                          <span className={`rounded-full px-2 py-0.5 text-[10px] ${dashboardFilter === filterOption ? 'bg-white/20 text-white' : 'bg-[var(--bg)] text-[var(--text3)]'}`}>
+                            {filterCount}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="mx-auto mt-3 grid w-full grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {dashboardPreviewRfps.map((grant) => {
+                    const visual = RFP_VISUALS[grant.id] || {
+                      image: FALLBACK_CARD_IMAGE,
+                      accent: '#0f172a',
+                      eyebrow: 'Opportunity',
+                      note: 'Active procurement',
+                      imagePosition: 'center',
+                    };
+                    const matchVariant = grant.match >= 80 ? 'green' : grant.match >= 50 ? 'yellow' : 'red';
+
+                    return (
+                      <button
+                        type="button"
+                        key={grant.id}
+                        onClick={() => openRfpDetail(grant)}
+                        className="group aspect-square overflow-hidden rounded-[18px] border border-slate-200 bg-white text-left shadow-[0_12px_28px_rgba(15,23,42,0.08)] transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-[0_16px_30px_rgba(15,23,42,0.12)]"
+                      >
+                        <div className="flex h-full flex-col">
+                          <div
+                            className="relative h-[116px] overflow-hidden"
+                          >
+                            <img
+                              src={visual.image}
+                              alt=""
+                              aria-hidden="true"
+                              className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                              style={{ objectPosition: visual.imagePosition || 'center' }}
+                              loading="lazy"
+                              referrerPolicy="no-referrer"
+                              onError={(event) => {
+                                const img = event.currentTarget;
+                                if (img.src !== FALLBACK_CARD_IMAGE) {
+                                  img.src = FALLBACK_CARD_IMAGE;
+                                  return;
+                                }
+                                img.style.display = 'none';
+                              }}
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/72 via-slate-900/22 to-transparent"></div>
+                            <div className="absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-white/10 to-transparent"></div>
+
+                            <div className="relative z-10 flex h-full flex-col justify-between p-3">
+                              <div className="flex items-start justify-between gap-2">
+                                <div className="inline-flex rounded-full border border-white/25 bg-slate-900/24 px-2 py-0.5 text-[8px] font-bold uppercase tracking-[0.18em] text-white backdrop-blur-sm">
+                                    {visual.eyebrow}
+                                </div>
+                                <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold shadow-sm ${
+                                  matchVariant === 'green'
+                                    ? 'bg-white text-emerald-700'
+                                    : matchVariant === 'yellow'
+                                      ? 'bg-white text-amber-700'
+                                    : 'bg-white text-rose-700'
+                                }`}>
+                                  {grant.match}%
+                                </span>
+                              </div>
+                              <div>
+                                <p className="text-[8px] font-medium uppercase tracking-[0.18em] text-white/75">{visual.note}</p>
+                                <p className="mt-1 truncate pr-8 text-[9px] font-bold uppercase tracking-[0.18em] text-white">{shortenText(grant.org, 28)}</p>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="flex flex-1 flex-col gap-2 p-3">
+                            <div className="flex items-start justify-between gap-2">
+                              <h3 className="min-h-[2.8rem] line-clamp-2 text-[13px] font-bold leading-tight text-slate-900 group-hover:text-slate-700">
+                                {shortenText(grant.name, 46)}
+                              </h3>
+                              <span
+                                className="shrink-0 rounded-full px-2 py-0.5 text-[7px] font-bold uppercase tracking-[0.16em]"
+                                style={{ color: visual.accent, backgroundColor: `${visual.accent}14` }}
+                              >
+                                {grant.tags[0]}
+                              </span>
+                            </div>
+
+                            <div className="grid grid-cols-2 gap-2 rounded-[14px] bg-slate-50 px-2 py-2">
+                              <div className="rounded-xl bg-white/80 px-2 py-1.5">
+                                <p className="text-[8px] font-bold uppercase tracking-[0.16em] text-slate-400">Amount</p>
+                                <p className="mt-0.5 text-[11px] font-bold tabular-nums text-slate-900">{grant.amount}</p>
+                              </div>
+                              <div className="rounded-xl bg-white/80 px-2 py-1.5">
+                                <p className="text-[8px] font-bold uppercase tracking-[0.16em] text-slate-400">Deadline</p>
+                                <p className="mt-0.5 text-[11px] font-bold tabular-nums text-slate-900">{formatDeadline(grant.deadline)}</p>
+                              </div>
+                            </div>
+
+                            <div className="mt-auto flex items-center justify-between gap-2 border-t border-slate-100 pt-2">
+                              <div className="min-w-0">
+                                <p className="truncate text-[9px] font-medium text-slate-500">
+                                  {grant.tags.slice(0, 2).join(' • ')}
+                                </p>
+                              </div>
+                              <span className="flex shrink-0 items-center gap-1 rounded-full bg-slate-50 px-2.5 py-1 text-[10px] font-bold" style={{ color: visual.accent }}>
+                                Open <ArrowRight size={11} />
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+                </div>
+
+                <div className="mx-auto grid w-full grid-cols-1 gap-2.5 md:grid-cols-3">
+                  <div className="rounded-[18px] border border-slate-200 bg-[linear-gradient(135deg,#f0fdf4_0%,#ffffff_100%)] p-3.5 shadow-sm">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-[#119b61]/70">Compliance Pulse</p>
+                        <h3 className="mt-1 text-sm font-display">Ready to submit faster</h3>
+                      </div>
+                      <Activity size={16} className="text-[#119b61]" />
+                    </div>
+                    <div className="mt-3 flex items-end justify-between gap-3">
+                      <div>
+                        <div className="text-xl font-display text-slate-900">64%</div>
+                        <p className="text-[10px] text-[var(--text2)]">$2.5M annual goal already secured</p>
+                      </div>
+                      <div className="rounded-full bg-white px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.18em] text-[#119b61] shadow-sm">
+                        +24% velocity
+                      </div>
+                    </div>
+                    <div className="mt-2.5 h-2 overflow-hidden rounded-full bg-white shadow-inner">
+                      <div className="h-full rounded-full bg-[linear-gradient(90deg,#119b61_0%,#62d3a3_100%)]" style={{ width: '64%' }}></div>
+                    </div>
+                  </div>
+
+                  <div className="rounded-[18px] border border-slate-200 bg-[linear-gradient(135deg,#f8fafc_0%,#ffffff_100%)] p-3.5 shadow-sm">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-slate-500">Deadline Radar</p>
+                        <h3 className="mt-1 text-sm font-display">Next moves</h3>
+                      </div>
+                      <Clock size={16} className="text-slate-400" />
+                    </div>
+                    <div className="mt-3 space-y-2">
+                      {upcomingDeadlines.slice(0, 2).map((grant) => (
+                        <button
+                          key={grant.id}
+                          type="button"
+                          onClick={() => openRfpDetail(grant)}
+                          className="flex w-full items-center justify-between gap-3 rounded-2xl bg-slate-50 px-3 py-2 text-left transition-colors hover:bg-slate-100"
+                        >
+                          <div className="min-w-0">
+                            <p className="truncate text-[12px] font-semibold text-slate-900">{grant.name}</p>
+                            <p className="text-[9px] uppercase tracking-[0.16em] text-slate-400">{grant.org}</p>
+                          </div>
+                          <div className="text-right">
+                            <p className="text-[11px] font-bold text-slate-900">{formatDeadline(grant.deadline)}</p>
+                            <p className="text-[9px] text-slate-500">{grant.amount}</p>
+                          </div>
                         </button>
                       ))}
                     </div>
                   </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {RFPS.map((grant) => {
-                  const Icon = RFP_ICONS[grant.id] || FileText;
-                  return (
-                    <motion.div 
-                       key={grant.id} 
-                       whileHover={{ y: -2 }}
-                       onClick={() => grant.match >= 50 ? setCurrentScreen('fractional_rfp') : setCurrentScreen('bid_readiness')}
-                       className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden cursor-pointer group flex flex-col"
-                    >
-                      <div className="relative h-20 bg-gradient-to-br from-slate-800 to-slate-900 flex items-center justify-center overflow-hidden">
-                        <div className="absolute inset-0 opacity-10">
-                          <svg className="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
-                            <path d="M0 0 L100 100 M100 0 L0 100" stroke="white" strokeWidth="0.5" fill="none" />
-                          </svg>
-                        </div>
-                        <Icon size={24} className="text-white opacity-40 group-hover:scale-110 transition-transform duration-500" />
-                        <div className="absolute top-2 right-2">
-                          <Badge variant={grant.match >= 80 ? 'green' : grant.match >= 50 ? 'yellow' : 'red'}>
-                            {grant.match}% Match
-                          </Badge>
-                        </div>
-                        <div className="absolute bottom-2 left-2">
-                          <div className="bg-white/10 backdrop-blur-md border border-white/20 px-1.5 py-0.5 rounded text-[7px] font-bold uppercase tracking-widest text-white">
-                            {grant.org}
-                          </div>
-                        </div>
-                      </div>
-                      <div className="p-3 flex-1 flex flex-col space-y-2">
-                        <h3 className="text-[11px] font-bold leading-tight group-hover:text-emerald-600 transition-colors line-clamp-2 min-h-[2.2rem]">{grant.name}</h3>
-                        <p className="text-[10px] text-slate-500 line-clamp-2 leading-tight flex-1">{grant.description}</p>
-                        
-                        <div className="pt-2 border-t border-slate-50 flex justify-between items-center">
-                          <div>
-                            <p className="text-[7px] text-slate-400 font-bold uppercase tracking-tighter">Amount</p>
-                            <p className="text-[10px] font-bold text-slate-900">{grant.amount}</p>
-                          </div>
-                          <div className="text-right">
-                            <p className="text-[7px] text-slate-400 font-bold uppercase tracking-tighter">Deadline</p>
-                            <p className="text-[10px] font-bold text-slate-900">{grant.deadline.split(',')[0]}</p>
-                          </div>
-                        </div>
-                      </div>
-                    </motion.div>
-                  );
-                })}
-              </div>
-              <div className="flex justify-center pt-8">
-                <button className="px-8 py-2.5 rounded-full border border-slate-200 text-slate-500 text-[10px] font-bold uppercase tracking-widest hover:bg-slate-50 transition-all flex items-center gap-2">
-                  View All 12 Matches <ChevronDown size={12} />
-                </button>
-              </div>
-            </div>
-            <div className="space-y-8">
-                  <div className="card space-y-6">
+                  <div className="rounded-[18px] border border-slate-200 bg-[linear-gradient(135deg,#eff6ff_0%,#ffffff_100%)] p-3.5 shadow-sm">
                     <div className="flex items-center justify-between">
-                      <h3 className="text-xl font-display">Compliance Pulse</h3>
-                      <Activity size={20} className="text-emerald-500" />
+                      <div>
+                        <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-[#2563eb]/70">Teaming Window</p>
+                        <h3 className="mt-1 text-sm font-display">Partner-ready now</h3>
+                      </div>
+                      <Users2 size={16} className="text-[#2563eb]" />
                     </div>
-                    <div className="space-y-4">
-                      <div className="flex justify-between items-end">
-                        <span className="text-xs font-bold text-slate-500 uppercase tracking-widest text-[9px]">Annual Goal</span>
-                        <span className="text-lg font-bold text-slate-900">$2.5M Won</span>
+                    <div className="mt-3 flex -space-x-2">
+                      {['🏗️', '🚢', '🔧', '📦'].map((icon) => (
+                        <div key={icon} className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-white text-xs shadow-sm">
+                          {icon}
+                        </div>
+                      ))}
+                      <div className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-[#dbeafe] text-[9px] font-bold text-[#2563eb]">
+                        +28
                       </div>
-                      <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
-                        <div className="h-full bg-emerald-500" style={{ width: '64%' }}></div>
+                    </div>
+                    <div className="mt-3 space-y-2">
+                      {partnershipOpportunities.slice(0, 2).map((grant) => (
+                        <button
+                          key={grant.id}
+                          type="button"
+                          onClick={() => openRfpDetail(grant)}
+                          className="flex w-full items-center justify-between gap-2 rounded-2xl bg-white px-3 py-2 text-left shadow-sm transition-colors hover:bg-slate-50"
+                        >
+                          <div className="min-w-0">
+                            <p className="truncate text-[12px] font-semibold text-slate-900">{grant.name}</p>
+                            <p className="text-[9px] uppercase tracking-[0.16em] text-slate-400">{grant.amount}</p>
+                          </div>
+                          <Badge variant="blue" className="px-2 py-0.5 text-[9px]">{grant.match}% fit</Badge>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mx-auto flex w-full flex-col gap-3 rounded-[18px] border border-slate-200 bg-white p-3.5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+                  <div>
+                    <p className="text-sm font-semibold text-slate-900">
+                      {hiddenDashboardCount > 0 ? `${hiddenDashboardCount} more opportunities are waiting in the full pipeline.` : 'This filter is fully visible on the board.'}
+                    </p>
+                    <p className="text-xs text-[var(--text2)]">Open the tracker for stage-by-stage movement, deadlines, and partner follow-up.</p>
+                  </div>
+                  <button
+                    onClick={() => setCurrentScreen('tracker')}
+                    className="flex items-center justify-center gap-2 rounded-full border border-slate-200 px-5 py-2.5 text-xs font-bold uppercase tracking-[0.16em] text-slate-600 transition-colors hover:bg-slate-50"
+                  >
+                    View All {filteredRfps.length} Matches <ChevronDown size={14} />
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          )}
+
+          {currentScreen === 'rfp_detail' && selectedRfp && selectedRfpVisual && (
+            <motion.div
+              key="rfp_detail"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              className="mx-auto max-w-[1180px] space-y-6 pb-12"
+            >
+              <div className="space-y-2">
+                <button
+                  type="button"
+                  onClick={() => setCurrentScreen('dashboard')}
+                  className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-slate-600 transition-colors hover:bg-slate-50"
+                >
+                  <ChevronLeft size={14} /> Back to Matches
+                </button>
+                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400">RFP Detail</p>
+              </div>
+
+              <div className="overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-sm">
+                <div className="relative min-h-[320px] overflow-hidden">
+                  <img
+                    src={selectedRfpVisual.image}
+                    alt=""
+                    aria-hidden="true"
+                    className="absolute inset-0 h-full w-full object-cover"
+                    style={{ objectPosition: selectedRfpVisual.imagePosition || 'center' }}
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                    onError={(event) => {
+                      const img = event.currentTarget;
+                      if (img.src !== FALLBACK_CARD_IMAGE) {
+                        img.src = FALLBACK_CARD_IMAGE;
+                        return;
+                      }
+                      img.style.display = 'none';
+                    }}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-r from-slate-950/82 via-slate-900/58 to-slate-900/30"></div>
+                  <div className="relative z-10 flex h-full flex-col justify-between p-6 sm:p-8">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-white backdrop-blur-sm">
+                        {selectedRfpVisual.eyebrow}
+                      </span>
+                      <span className="rounded-full bg-white px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em]" style={{ color: selectedRfpVisual.accent }}>
+                        {selectedRfp.match}% match
+                      </span>
+                      <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-white/85 backdrop-blur-sm">
+                        {selectedRfp.tags.join(' • ')}
+                      </span>
+                    </div>
+
+                    <div className="max-w-3xl space-y-4">
+                      <div className="space-y-2">
+                        <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/70">{selectedRfp.org}</p>
+                        <h1 className="text-3xl font-display leading-tight text-white sm:text-4xl">
+                          {selectedRfp.name}
+                        </h1>
+                        <p className="max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
+                          {selectedRfp.description}
+                        </p>
                       </div>
-                      <p className="text-[10px] text-slate-500 leading-relaxed italic">
-                        "Your current bid velocity is 24% higher than the Lafourche parish average. You are on track for a record Q4."
+
+                      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                        <div className="rounded-2xl border border-white/15 bg-white/10 px-4 py-3 backdrop-blur-sm">
+                          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-white/65">Contract Value</p>
+                          <p className="mt-1 text-xl font-bold text-white">{selectedRfp.amount}</p>
+                        </div>
+                        <div className="rounded-2xl border border-white/15 bg-white/10 px-4 py-3 backdrop-blur-sm">
+                          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-white/65">Deadline</p>
+                          <p className="mt-1 text-xl font-bold text-white">{selectedRfp.deadline}</p>
+                        </div>
+                        <div className="rounded-2xl border border-white/15 bg-white/10 px-4 py-3 backdrop-blur-sm">
+                          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-white/65">Recommended Path</p>
+                          <p className="mt-1 text-xl font-bold text-white">{selectedRfp.match >= 80 ? 'Team Bid' : 'Readiness Review'}</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.7fr)_360px]">
+                <div className="space-y-6">
+                  <div className="rounded-[24px] border border-slate-200 bg-white p-6 shadow-sm">
+                    <div className="space-y-3">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400">Opportunity Summary</p>
+                      <h2 className="text-2xl font-display text-slate-900">What this RFP is asking for</h2>
+                      <p className="text-sm leading-relaxed text-slate-600">
+                        {selectedRfp.description} This opportunity is being tracked under <span className="font-semibold text-slate-900">{selectedRfp.tags.join(' / ')}</span> and is currently one of your higher-priority matches based on contract value, local fit, and readiness alignment.
                       </p>
                     </div>
                   </div>
 
-                  <div className="card space-y-6">
-                    <h3 className="text-xl font-display">Consortium Network</h3>
-                    <p className="text-xs text-[var(--text2)]">Connect with 32 verified Lafourche businesses ready to partner on large-scale infrastructure.</p>
-                    <div className="flex -space-x-2">
-                      {['🏗️', '🚢', '🔧', '📦'].map(i => (
-                        <div key={i} className="w-8 h-8 rounded-full border-2 border-white bg-zinc-100 flex items-center justify-center text-xs shadow-sm">
-                          {i}
-                        </div>
-                      ))}
-                      <div className="w-8 h-8 rounded-full border-2 border-white bg-[var(--bg2)] flex items-center justify-center text-[10px] font-bold text-[var(--text3)]">
-                        +28
+                  <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                    <div className="rounded-[24px] border border-slate-200 bg-white p-6 shadow-sm">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400">Why It Fits</p>
+                      <ul className="mt-4 space-y-3 text-sm text-slate-600">
+                        <li className="flex gap-3">
+                          <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-emerald-500" />
+                          <span>Strong alignment with your current operating profile in {profile.location} and your marine/infrastructure positioning.</span>
+                        </li>
+                        <li className="flex gap-3">
+                          <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-emerald-500" />
+                          <span>{selectedRfp.match}% match score indicates above-average fit for scope, timing, and qualification readiness.</span>
+                        </li>
+                        <li className="flex gap-3">
+                          <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-emerald-500" />
+                          <span>{parseCurrency(selectedRfp.amount) >= 1000000 ? 'High-value contract with room for teaming leverage and staged execution.' : 'Manageable contract size suitable for a focused submission plan.'}</span>
+                        </li>
+                      </ul>
+                    </div>
+
+                    <div className="rounded-[24px] border border-slate-200 bg-white p-6 shadow-sm">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400">Immediate Next Steps</p>
+                      <div className="mt-4 space-y-3">
+                        {[
+                          `Review the scope package from ${selectedRfp.org}.`,
+                          `Validate documents needed before ${selectedRfp.deadline}.`,
+                          selectedRfp.match >= 80 ? 'Open teaming strategy and assign partner roles.' : 'Run readiness review and close qualification gaps.',
+                        ].map((step, index) => (
+                          <div key={step} className="flex gap-3 rounded-2xl bg-slate-50 px-4 py-3">
+                            <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white text-[11px] font-bold text-slate-500 shadow-sm">
+                              {index + 1}
+                            </div>
+                            <p className="text-sm text-slate-600">{step}</p>
+                          </div>
+                        ))}
                       </div>
                     </div>
-                    <button onClick={() => setCurrentScreen('tracker')} className="w-full py-3 border border-[var(--border)] hover:border-[var(--green)] rounded-xl text-xs font-bold transition-all">
-                      Browse Partners
-                    </button>
+                  </div>
+                </div>
+
+                <div className="space-y-6">
+                  <div className="rounded-[24px] border border-slate-200 bg-white p-6 shadow-sm">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400">Action Path</p>
+                    <div className="mt-4 space-y-3">
+                      <button
+                        type="button"
+                        onClick={() => setCurrentScreen(selectedRfp.match >= 80 ? 'fractional_rfp' : 'bid_readiness')}
+                        className="btn-primary flex w-full items-center justify-center gap-2 rounded-xl py-3"
+                      >
+                        {selectedRfp.match >= 80 ? 'Open Fractional RFP Strategy' : 'Open Bid Readiness Plan'}
+                        <ArrowRight size={16} />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setCurrentScreen('tracker')}
+                        className="btn-secondary flex w-full items-center justify-center gap-2 rounded-xl py-3"
+                      >
+                        Track In Pipeline
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="rounded-[24px] border border-slate-200 bg-white p-6 shadow-sm">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400">Key Facts</p>
+                    <div className="mt-4 space-y-4">
+                      {[
+                        ['Agency', selectedRfp.org],
+                        ['Categories', selectedRfp.tags.join(' • ')],
+                        ['Match Score', `${selectedRfp.match}%`],
+                        ['Visual Theme', selectedRfpVisual.note],
+                      ].map(([label, value]) => (
+                        <div key={label} className="flex items-start justify-between gap-4 border-b border-slate-100 pb-3 last:border-b-0 last:pb-0">
+                          <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400">{label}</span>
+                          <span className="text-right text-sm font-semibold text-slate-700">{value}</span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -1082,7 +1722,7 @@ export default function App() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="max-w-[1200px] mx-auto space-y-8 pb-12"
+              className="mx-auto max-w-[1280px] space-y-8 px-4 pb-12 sm:px-6"
             >
               {/* 1. Page Header */}
               <div className="space-y-1">
@@ -1130,9 +1770,9 @@ export default function App() {
               </div>
 
               {/* 3. Main Content Area */}
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-[360px_minmax(0,1fr)]">
                 {/* LEFT COLUMN: "Your Scope" Card */}
-                <div className="lg:col-span-1 space-y-6">
+                <div className="space-y-6">
                   <div className="bg-white border border-slate-200 rounded-3xl p-8 shadow-sm space-y-8">
                     <div className="space-y-4">
                       <div>
@@ -1168,19 +1808,26 @@ export default function App() {
                           { label: 'Equipment availability statement', status: 'done' },
                           { label: 'Subcontractor agreement', status: 'pending' },
                         ].map((item, i) => (
-                          <div key={i} className="flex items-center gap-3">
+                          <div key={i} className="flex items-start gap-3">
                             {item.status === 'done' ? (
-                              <div className="w-5 h-5 rounded-full bg-emerald-500 flex items-center justify-center text-white">
+                              <div className="mt-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500 text-white">
                                 <Check size={12} />
                               </div>
                             ) : (
-                              <div className="w-5 h-5 rounded-full bg-amber-500 flex items-center justify-center text-white">
+                              <div className="mt-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-amber-500 text-white">
                                 <AlertCircle size={12} />
                               </div>
                             )}
-                            <span className={`text-sm ${item.status === 'pending' ? 'text-slate-900 font-medium' : 'text-slate-500'}`}>
-                              {item.label} {item.status === 'pending' && <span className="text-[10px] text-amber-600 ml-1">— pending signature</span>}
-                            </span>
+                            <div className="flex min-w-0 flex-wrap items-center gap-2">
+                              <span className={`text-sm ${item.status === 'pending' ? 'font-medium text-slate-900' : 'text-slate-600'}`}>
+                                {item.label}
+                              </span>
+                              {item.status === 'pending' && (
+                                <span className="rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.16em] text-amber-700">
+                                  Pending signature
+                                </span>
+                              )}
+                            </div>
                           </div>
                         ))}
                       </div>
@@ -1188,8 +1835,13 @@ export default function App() {
 
                     <div className="bg-slate-50 rounded-2xl p-4 border border-slate-100 space-y-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold text-xs">
-                          TC
+                        <div className="h-10 w-10 overflow-hidden rounded-full border border-white shadow-sm">
+                          <img
+                            src={getProfilePhoto('Thibodaux Construction LLC')}
+                            alt="Thibodaux Construction LLC"
+                            className="h-full w-full object-cover"
+                            loading="lazy"
+                          />
                         </div>
                         <div>
                           <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Prime Contractor</p>
@@ -1206,9 +1858,9 @@ export default function App() {
                 </div>
 
                 {/* RIGHT COLUMN: "Full Consortium" Table/List */}
-                <div className="lg:col-span-2 space-y-6">
+                <div className="space-y-6">
                   <div className="bg-white border border-slate-200 rounded-3xl p-8 shadow-sm">
-                    <div className="flex justify-between items-center mb-8">
+                    <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                       <h3 className="text-xl font-display text-slate-900">Full Consortium</h3>
                       <span className="text-xs font-bold text-slate-500">8-business team · $2.4M total contract value</span>
                     </div>
@@ -1223,51 +1875,72 @@ export default function App() {
                         { name: 'South Delta Safety LLC', scope: 'OSHA & site security', value: '$120K', readiness: '100%', status: 'Confirmed', isMe: false },
                         { name: '[Open Slot]', scope: 'Drainage engineering', value: '$300K', readiness: '0%', status: 'Recruiting', isOpen: true },
                         { name: '[Open Slot]', scope: 'Environmental compliance', value: '$300K', readiness: '0%', status: 'Recruiting', isOpen: true },
-                      ].map((biz, i) => (
-                        <div 
-                          key={i} 
-                          className={`flex items-center justify-between p-4 rounded-2xl border transition-all ${
-                            biz.isMe ? 'bg-blue-50 border-blue-100 shadow-sm' : 
-                            biz.isOpen ? 'border-dashed border-slate-200 bg-slate-50/30' : 
-                            'border-slate-100 hover:bg-slate-50'
-                          }`}
-                        >
-                          <div className="flex items-center gap-4 flex-1">
-                            <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-xs ${biz.isMe ? 'bg-blue-500 text-white' : biz.isOpen ? 'bg-slate-100 text-slate-400' : 'bg-slate-900 text-white'}`}>
-                              {biz.name === '[Open Slot]' ? '?' : biz.name[0]}
+                      ].map((biz, i) => {
+                        const rowTone = biz.isMe
+                          ? 'bg-blue-50 border-blue-100 shadow-sm'
+                          : biz.isOpen
+                            ? 'border-dashed border-slate-200 bg-slate-50/50'
+                            : i % 2 === 0
+                              ? 'border-slate-100 bg-slate-50/60 hover:bg-slate-50'
+                              : 'border-slate-100 bg-white hover:bg-slate-50';
+
+                        return (
+                          <div 
+                            key={i} 
+                            className={`grid grid-cols-1 gap-3 rounded-2xl border p-4 transition-colors md:grid-cols-[minmax(0,1.65fr)_110px_160px_104px] md:items-center ${rowTone}`}
+                          >
+                            <div className="flex min-w-0 items-center gap-4">
+                              {biz.isOpen ? (
+                                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-dashed border-slate-300 bg-white text-xs font-bold text-slate-400">
+                                  ?
+                                </div>
+                              ) : (
+                                <div className={`h-10 w-10 shrink-0 overflow-hidden rounded-full border shadow-sm ${biz.isMe ? 'border-blue-200' : 'border-white'}`}>
+                                  <img
+                                    src={getProfilePhoto(biz.name)}
+                                    alt={biz.name}
+                                    className="h-full w-full object-cover"
+                                    loading="lazy"
+                                  />
+                                </div>
+                              )}
+                              <div className="min-w-0">
+                                <p className={`truncate text-sm font-bold ${biz.isMe ? 'text-blue-900' : biz.isOpen ? 'font-medium text-slate-500' : 'text-slate-900'}`}>
+                                  {biz.name} {biz.isMe && '(YOU)'}
+                                </p>
+                                <p className="text-[11px] text-slate-500">{biz.scope}</p>
+                              </div>
                             </div>
-                            <div>
-                              <p className={`text-sm font-bold ${biz.isMe ? 'text-blue-900' : biz.isOpen ? 'text-slate-400 font-medium' : 'text-slate-900'}`}>{biz.name} {biz.isMe && '(YOU)'}</p>
-                              <p className="text-[11px] text-slate-500">{biz.scope}</p>
+
+                            <div className="rounded-xl bg-white/80 px-3 py-2 md:bg-transparent md:px-0 md:py-0 md:text-right">
+                              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400">Scope Value</p>
+                              <p className={`mt-1 text-xs font-bold tabular-nums ${biz.isOpen ? 'text-slate-500' : 'text-slate-900'}`}>{biz.value}</p>
+                            </div>
+
+                            <div className="rounded-xl bg-white/80 px-3 py-2 md:bg-transparent md:px-0 md:py-0">
+                              <div className="mb-1 flex items-center justify-between text-[9px] font-bold uppercase tracking-[0.16em] text-slate-500">
+                                <span>Readiness</span>
+                                <span>{biz.readiness}</span>
+                              </div>
+                              <div className={`h-1.5 overflow-hidden rounded-full ${biz.isOpen ? 'border border-dashed border-slate-300 bg-slate-200/80' : 'bg-slate-100'}`}>
+                                {!biz.isOpen && (
+                                  <div className="h-full bg-emerald-500" style={{ width: biz.readiness }}></div>
+                                )}
+                              </div>
+                            </div>
+
+                            <div className="flex items-center md:justify-end">
+                              {biz.status === 'Active' ? (
+                                <span className="rounded-full border border-blue-200 bg-blue-100 px-2.5 py-1 text-[10px] font-bold text-blue-700">Active</span>
+                              ) : biz.status === 'Confirmed' ? (
+                                <span className="rounded-full border border-emerald-200 bg-emerald-100 px-2.5 py-1 text-[10px] font-bold text-emerald-700">Confirmed</span>
+                              ) : (
+                                <span className="rounded-full border border-amber-200 bg-amber-100 px-2.5 py-1 text-[10px] font-bold text-amber-700">Recruiting</span>
+                              )}
                             </div>
                           </div>
-                          
-                          <div className="flex items-center gap-12 text-right">
-                             <div className="hidden md:block">
-                               <p className="text-xs font-bold text-slate-900">{biz.value}</p>
-                               <p className="text-[10px] text-slate-400">Scope Value</p>
-                             </div>
-                             <div className="hidden md:block w-32">
-                                <div className="flex justify-between text-[8px] font-bold text-slate-500 mb-1">
-                                  <span>READINESS</span>
-                                  <span>{biz.readiness}</span>
-                                </div>
-                                <div className="h-1 bg-slate-100 rounded-full overflow-hidden">
-                                  <div className={`h-full ${biz.isOpen ? 'bg-slate-200' : 'bg-emerald-500'}`} style={{ width: biz.readiness }}></div>
-                                </div>
-                             </div>
-                             <div className="w-24 flex justify-end">
-                               {biz.status === 'Active' ? (
-                                 <span className="bg-blue-100 text-blue-700 text-[10px] font-bold px-2 py-1 rounded-full border border-blue-200">Active</span>
-                               ) : biz.status === 'Confirmed' ? (
-                                 <span className="bg-emerald-100 text-emerald-700 text-[10px] font-bold px-2 py-1 rounded-full border border-emerald-200">Confirmed</span>
-                               ) : (
-                                 <span className="bg-amber-100 text-amber-700 text-[10px] font-bold px-2 py-1 rounded-full border border-amber-200 animate-pulse">Recruiting</span>
-                               )}
-                             </div>
-                          </div>
-                        </div>
-                      ))}
+                        );
+                      })}
                     </div>
                   </div>
                 </div>
@@ -1281,7 +1954,7 @@ export default function App() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="max-w-[1400px] mx-auto space-y-8 pb-12 px-6"
+              className="mx-auto max-w-[1320px] space-y-6 px-4 pb-12 sm:px-6"
             >
               {/* 1. Page Header */}
               <div className="flex justify-between items-end">
@@ -1294,9 +1967,9 @@ export default function App() {
               </div>
 
               {/* 2. Top Overview Banner */}
-              <div className="bg-white border border-slate-200 rounded-2xl p-8 shadow-sm">
-                <div className="flex flex-col md:flex-row justify-between items-center gap-8">
-                  <div className="flex items-center gap-8 flex-1">
+              <div className="rounded-[24px] border border-slate-200 bg-white p-6 shadow-sm lg:p-8">
+                <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+                  <div className="flex flex-1 items-center gap-6">
                     <div className="relative w-24 h-24 flex-shrink-0">
                       <svg className="w-full h-full transform -rotate-90">
                         <circle cx="48" cy="48" r="42" stroke="currentColor" strokeWidth="8" fill="transparent" className="text-slate-100" />
@@ -1313,23 +1986,23 @@ export default function App() {
                         <span className="text-xs font-bold text-slate-400 uppercase tracking-tighter">/ 100</span>
                       </div>
                     </div>
-                    <div className="space-y-1">
+                    <div className="min-w-0 space-y-1">
                        <h3 className="text-xl font-display text-slate-900">{profile.businessName}</h3>
-                       <p className="text-sm text-slate-500 font-medium">Readiness Score</p>
-                       <div className="flex gap-2 pt-1">
+                       <p className="text-sm font-medium text-slate-500">Readiness Score</p>
+                       <div className="flex flex-wrap gap-2 pt-1">
                          <Badge variant="blue" className="text-[10px] py-1 px-3">HUBZone Active</Badge>
                          <Badge variant="purple" className="text-[10px] py-1 px-3">MBE Verified</Badge>
                        </div>
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-6 w-full md:w-auto">
+                  <div className="grid w-full gap-3 sm:grid-cols-3 lg:w-auto lg:min-w-[420px]">
                     {[
                       { label: 'Roadblocks', val: '2', color: 'text-amber-600', bg: 'bg-amber-50' },
                       { label: 'Bids Unlocked', val: '3', color: 'text-blue-600', bg: 'bg-blue-50' },
                       { label: 'Deadline', val: '14 Days', color: 'text-slate-900', bg: 'bg-slate-50' },
                     ].map((s, i) => (
-                      <div key={i} className={`${s.bg} rounded-xl p-5 min-w-[140px] border border-white/50 shadow-sm text-center space-y-1`}>
+                      <div key={i} className={`${s.bg} rounded-2xl border border-white/50 p-4 text-center shadow-sm space-y-1`}>
                         <div className={`text-xl font-bold ${s.color}`}>{s.val}</div>
                         <div className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{s.label}</div>
                       </div>
@@ -1338,162 +2011,173 @@ export default function App() {
                 </div>
               </div>
 
-              {/* 3. Main Content Area */}
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                {/* LEFT COLUMN: 30-Day Plan & Audit */}
-                <div className="lg:col-span-2 space-y-8">
-                  {/* 30-Day Plan - Action Items */}
-                  <section className="space-y-4">
-                    <div className="flex items-center justify-between">
-                      <div className="space-y-1">
-                        <h3 className="text-2xl font-display text-slate-900">30-Day Execution Plan</h3>
-                        <p className="text-sm text-slate-500 font-medium tracking-tight">Critical actions to unlock higher-tier federal contracts.</p>
-                      </div>
-                      <div className="bg-amber-50 text-amber-600 text-xs font-bold px-3 py-1 rounded-full border border-amber-100 flex items-center gap-2">
-                        <Clock size={14} /> 12h Total Work
-                      </div>
-                    </div>
+              {/* 3. Support Actions */}
+              <section className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+                <div className="flex min-h-[260px] flex-col rounded-[24px] border border-slate-200 bg-white p-6 shadow-sm">
+                  <div className="space-y-1">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-blue-600">Advisor Access</p>
+                    <h3 className="text-xl font-display text-slate-900">Schedule 1-on-1</h3>
+                    <p className="text-sm font-medium tracking-tight text-slate-500">Direct access to APEX specialists for bid reviews.</p>
+                  </div>
 
-                    <div className="grid grid-cols-1 gap-4">
-                      {[
-                        { 
-                          priority: 'Priority 1', 
-                          task: 'CAGE Code Reactivation', 
-                          time: '45 mins', 
-                          desc: 'Annual renewal pending. Required for all disbursements and payment processing.',
-                          action: 'Start SBA Application →',
-                          color: 'red',
-                          icon: AlertCircle
-                        },
-                        { 
-                          priority: 'Priority 2', 
-                          task: 'Update Capability Statement', 
-                          time: '2-3 hours', 
-                          desc: 'Must include technical specifications of dredging fleet and past performance refs.',
-                          action: 'Open Statement Builder →',
-                          color: 'blue',
-                          icon: FileText
-                        },
-                        { 
-                          priority: 'Priority 3', 
-                          task: 'Safety Audit (OSHA 30)', 
-                          time: '8 hours', 
-                          desc: 'Standard requirement for all parish and marine fabrication subcontracts.',
-                          action: 'Begin Compliance Audit →',
-                          color: 'blue',
-                          icon: Shield
-                        }
-                      ].map((item, i) => (
-                        <div key={i} className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all flex justify-between items-center gap-6">
-                          <div className="flex items-center gap-5 flex-1 text-slate-900">
-                            <div className={`w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 ${item.color === 'red' ? 'bg-red-50 text-red-500' : 'bg-blue-50 text-blue-500'}`}>
-                              <item.icon size={24} />
-                            </div>
-                            <div className="space-y-1">
-                              <div className="flex items-center gap-3">
-                                <span className={`text-[10px] font-bold uppercase tracking-widest ${item.color === 'red' ? 'text-red-600' : 'text-blue-600'}`}>
-                                  {item.priority}
-                                </span>
-                                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{item.time}</span>
-                              </div>
-                              <h4 className="font-bold text-lg">{item.task}</h4>
-                              <p className="text-sm text-slate-500 line-clamp-1">{item.desc}</p>
-                            </div>
-                          </div>
-                          <button className="bg-slate-900 text-white rounded-xl py-3 px-6 text-xs font-bold hover:bg-slate-800 transition-colors shrink-0 shadow-sm border border-slate-900">
-                            {item.action}
-                          </button>
+                  <div className="mt-5 space-y-3">
+                    {[
+                      { name: 'Marcus Rivera', role: 'Senior APEX Specialist' },
+                      { name: 'Sarah Baker', role: 'Technical Bid Advisor' }
+                    ].map((adv, i) => (
+                      <div key={i} className="group flex items-center gap-4 rounded-2xl border border-slate-100 bg-slate-50 p-4 transition-colors hover:bg-slate-100">
+                        <div className="h-11 w-11 overflow-hidden rounded-xl border border-white shadow-sm">
+                          <img
+                            src={getProfilePhoto(adv.name)}
+                            alt={adv.name}
+                            className="h-full w-full object-cover"
+                            loading="lazy"
+                          />
                         </div>
-                      ))}
-                    </div>
-                  </section>
+                        <div>
+                          <p className="text-sm font-bold text-slate-900 transition-colors group-hover:text-blue-600">{adv.name}</p>
+                          <p className="text-[11px] font-medium tracking-tight text-slate-400">{adv.role}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
 
-                  {/* Compliance Audit - Completed Items */}
-                  <section className="space-y-4">
-                    <h3 className="text-xl font-display text-slate-900">Verified Compliance Tokens</h3>
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                      {[
-                        { title: 'SAM.gov', desc: '8XY45 Active' },
-                        { title: 'LaPAC', desc: 'ID Verified' },
-                        { title: 'MBE Cert', desc: 'Auto-synced' },
-                        { title: 'HUBZone', desc: 'Census Tract-22' }
-                      ].map((item, i) => (
-                        <div key={i} className="p-4 border border-slate-100 rounded-xl flex flex-col items-center justify-center gap-2 bg-slate-50/50 text-center border-dashed">
-                          <div className="w-10 h-10 rounded-full bg-emerald-50 text-emerald-500 flex items-center justify-center">
-                            <CheckCircle2 size={20} />
-                          </div>
-                          <div>
-                            <p className="font-bold text-sm text-slate-700 leading-tight">{item.title}</p>
-                            <p className="text-xs text-slate-400 font-medium">{item.desc}</p>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </section>
+                  <button className="mt-auto w-full rounded-xl bg-slate-900 py-4 text-xs font-bold uppercase tracking-widest text-white shadow-sm transition-colors hover:bg-slate-800">
+                    Book Audit Sync
+                  </button>
                 </div>
 
-                {/* RIGHT COLUMN: Advisors & Support */}
-                <div className="lg:col-span-1 space-y-6">
-                  {/* Card 1: 1-on-1 Advisors */}
-                  <div className="bg-white border border-slate-200 rounded-2xl p-8 shadow-sm space-y-6">
-                    <div className="space-y-1">
-                       <h3 className="text-xl font-display text-slate-900">Schedule 1-on-1</h3>
-                       <p className="text-sm text-slate-500 font-medium tracking-tight">Direct access to APEX specialists for bid reviews.</p>
+                <div className="relative flex min-h-[260px] flex-col overflow-hidden rounded-[24px] bg-slate-900 p-6 text-white shadow-xl">
+                  <div className="absolute top-0 right-0 h-32 w-32 -mr-16 -mt-16 rounded-full bg-emerald-500/10 blur-3xl" />
+                  <div className="relative z-10 space-y-2">
+                    <div className="mb-2 flex items-center gap-2">
+                      <div className="h-2 w-2 rounded-full bg-red-500 animate-pulse" />
+                      <span className="text-[10px] font-bold uppercase tracking-widest text-red-400">Live Mentorship</span>
                     </div>
-
-                    <div className="space-y-3">
-                      {[
-                        { name: 'Marcus Rivera', role: 'Senior APEX Specialist', icon: Users },
-                        { name: 'Sarah Baker', role: 'Technical Bid Advisor', icon: Shield }
-                      ].map((adv, i) => (
-                        <div key={i} className="bg-slate-50 rounded-xl p-4 flex items-center gap-4 border border-slate-100 group cursor-pointer hover:bg-slate-100 transition-colors">
-                          <div className="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center text-blue-600">
-                             <adv.icon size={20} />
-                          </div>
-                          <div>
-                            <p className="font-bold text-sm text-slate-900 group-hover:text-blue-600 transition-colors">{adv.name}</p>
-                            <p className="text-[11px] text-slate-400 font-medium tracking-tight">{adv.role}</p>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-
-                    <button className="bg-slate-900 text-white hover:bg-slate-800 w-full py-4 rounded-xl text-xs font-bold uppercase tracking-widest transition-colors shadow-sm">
-                      Book Audit Sync
-                    </button>
+                    <h3 className="text-xl font-display">Live App Review</h3>
+                    <p className="text-sm leading-snug text-slate-400">Review FEMA contractor agreements with a specialized expert live in the terminal.</p>
                   </div>
-
-                  {/* Card 2: Live Mentorship */}
-                  <div className="bg-slate-900 text-white rounded-2xl p-8 shadow-xl space-y-6 relative overflow-hidden">
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/10 -mr-16 -mt-16 rounded-full blur-3xl" />
-                    <div className="relative z-10 space-y-2">
-                      <div className="flex items-center gap-2 mb-2">
-                        <div className="w-2 h-2 bg-red-500 rounded-full animate-pulse" />
-                        <span className="text-[10px] font-bold text-red-500 uppercase tracking-widest">Live Now</span>
-                      </div>
-                      <h3 className="text-xl font-display">Live App Review</h3>
-                      <p className="text-sm text-slate-400 leading-snug">Review FEMA contractor agreements with a specialized expert live in the terminal.</p>
-                    </div>
-                    <button className="bg-emerald-500 hover:bg-emerald-600 text-white w-full py-4 rounded-xl text-xs flex justify-center items-center gap-2 font-bold uppercase tracking-widest transition-colors shadow-lg">
-                      <Video size={16} /> Join Session (Tomorrow)
-                    </button>
+                  <div className="mt-5 rounded-2xl border border-white/10 bg-white/5 px-4 py-3">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400">Next session</p>
+                    <p className="mt-1 text-sm font-semibold text-white">Tomorrow · 10:30 AM CT</p>
                   </div>
+                  <button className="relative z-10 mt-auto flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 py-4 text-xs font-bold uppercase tracking-widest text-white shadow-lg transition-colors hover:bg-emerald-600">
+                    <Video size={16} /> Join Session
+                  </button>
+                </div>
 
-                  {/* Card 3: Teaming Clinic */}
-                  <div className="bg-blue-600 text-white rounded-2xl p-8 shadow-xl space-y-4 relative overflow-hidden">
-                    <div className="absolute bottom-0 right-0 w-32 h-32 bg-white/5 -mr-16 -mb-16 rounded-full blur-3xl" />
-                    <div className="relative z-10 space-y-2">
-                      <h3 className="text-xl font-display tracking-tight">Teaming Agreement Clinic</h3>
-                      <p className="text-sm text-blue-100 leading-snug opacity-90">
-                        Get expert assistance with Fractional RFP teaming and legal bid review for shared contracts.
-                      </p>
-                    </div>
-                    <button className="bg-white text-blue-600 hover:bg-blue-50 w-full py-4 rounded-xl text-xs font-bold uppercase tracking-widest transition-colors flex justify-center items-center gap-2 shadow-lg">
-                       <Shield size={16} /> Join Legal Clinic
-                    </button>
+                <div className="relative flex min-h-[260px] flex-col overflow-hidden rounded-[24px] bg-blue-600 p-6 text-white shadow-xl">
+                  <div className="absolute bottom-0 right-0 h-32 w-32 -mr-16 -mb-16 rounded-full bg-white/5 blur-3xl" />
+                  <div className="relative z-10 space-y-2">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-blue-100">Legal Review</p>
+                    <h3 className="text-xl font-display tracking-tight">Teaming Agreement Clinic</h3>
+                    <p className="text-sm leading-snug text-blue-100/90">
+                      Get expert assistance with Fractional RFP teaming and legal bid review for shared contracts.
+                    </p>
+                  </div>
+                  <div className="mt-5 rounded-2xl border border-white/10 bg-white/10 px-4 py-3">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-blue-100/80">Clinic format</p>
+                    <p className="mt-1 text-sm font-semibold text-white">30-minute document walkthrough</p>
+                  </div>
+                  <button className="mt-auto flex w-full items-center justify-center gap-2 rounded-xl bg-white py-4 text-xs font-bold uppercase tracking-widest text-blue-600 shadow-lg transition-colors hover:bg-blue-50">
+                     <Shield size={16} /> Join Legal Clinic
+                  </button>
+                </div>
+              </section>
+
+              {/* 4. Execution Plan */}
+              <section className="space-y-4">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                  <div className="space-y-1">
+                    <h3 className="text-2xl font-display text-slate-900">30-Day Execution Plan</h3>
+                    <p className="text-sm font-medium tracking-tight text-slate-500">Critical actions to unlock higher-tier federal contracts.</p>
+                  </div>
+                  <div className="flex items-center gap-2 rounded-full border border-amber-100 bg-amber-50 px-3 py-1 text-xs font-bold text-amber-600">
+                    <Clock size={14} /> 12h Total Work
                   </div>
                 </div>
-              </div>
+
+                <div className="grid grid-cols-1 gap-4">
+                  {[
+                    { 
+                      priority: 'Priority 1', 
+                      task: 'CAGE Code Reactivation', 
+                      time: '45 mins', 
+                      desc: 'Annual renewal pending. Required for all disbursements and payment processing.',
+                      action: 'Start SBA Application',
+                      color: 'red',
+                      icon: AlertCircle
+                    },
+                    { 
+                      priority: 'Priority 2', 
+                      task: 'Update Capability Statement', 
+                      time: '2-3 hours', 
+                      desc: 'Must include technical specifications of dredging fleet and past performance references.',
+                      action: 'Open Statement Builder',
+                      color: 'blue',
+                      icon: FileText
+                    },
+                    { 
+                      priority: 'Priority 3', 
+                      task: 'Safety Audit (OSHA 30)', 
+                      time: '8 hours', 
+                      desc: 'Standard requirement for all parish and marine fabrication subcontracts.',
+                      action: 'Begin Compliance Audit',
+                      color: 'blue',
+                      icon: Shield
+                    }
+                  ].map((item, i) => (
+                    <div key={i} className="rounded-[24px] border border-slate-200 bg-white px-5 py-5 shadow-sm transition-shadow hover:shadow-md md:px-6 md:py-6">
+                      <div className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1fr)_260px] md:items-center">
+                        <div className="flex min-w-0 items-center gap-4 text-slate-900">
+                          <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${item.color === 'red' ? 'bg-red-50 text-red-500' : 'bg-blue-50 text-blue-500'}`}>
+                            <item.icon size={24} />
+                          </div>
+                          <div className="min-w-0 space-y-1">
+                            <div className="flex flex-wrap items-center gap-3">
+                              <span className={`text-[10px] font-bold uppercase tracking-widest ${item.color === 'red' ? 'text-red-600' : 'text-blue-600'}`}>
+                                {item.priority}
+                              </span>
+                              <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">{item.time}</span>
+                            </div>
+                            <h4 className="text-lg font-bold">{item.task}</h4>
+                            <p className="line-clamp-2 text-sm text-slate-500">{item.desc}</p>
+                          </div>
+                        </div>
+                        <button className="flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-slate-900 bg-slate-900 px-6 text-xs font-bold text-white shadow-sm transition-colors hover:bg-slate-800">
+                          {item.action} <ArrowRight size={14} />
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              {/* 5. Compliance Tokens */}
+              <section className="space-y-4 rounded-[24px] border border-slate-200 bg-white p-6 shadow-sm">
+                <div className="space-y-1">
+                  <h3 className="text-xl font-display text-slate-900">Verified Compliance Tokens</h3>
+                  <p className="text-sm text-slate-500">Synchronized credentials that judges and advisors can scan quickly.</p>
+                </div>
+                <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+                  {[
+                    { title: 'SAM.gov', desc: '8XY45 Active' },
+                    { title: 'LaPAC', desc: 'ID Verified' },
+                    { title: 'MBE Cert', desc: 'Auto-synced' },
+                    { title: 'HUBZone', desc: 'Census Tract-22' }
+                  ].map((item, i) => (
+                    <div key={i} className="flex min-h-[148px] flex-col items-center justify-center gap-3 rounded-2xl border border-slate-100 bg-slate-50/60 p-4 text-center">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-full bg-emerald-50 text-emerald-500">
+                        <CheckCircle2 size={20} />
+                      </div>
+                      <div>
+                        <p className="text-sm font-bold leading-tight text-slate-700">{item.title}</p>
+                        <p className="mt-1 text-xs font-medium text-slate-400">{item.desc}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </section>
             </motion.div>
           )}
 
@@ -1525,87 +2209,7 @@ export default function App() {
 
               {/* Kanban Board */}
               <div className="grid grid-cols-1 md:grid-cols-4 gap-6 items-start">
-                {[
-                  { 
-                    id: 'specs', 
-                    title: 'Gathering Specs', 
-                    dotColor: 'bg-slate-300', 
-                    count: 2, 
-                    cards: [
-                      { 
-                        title: 'Bayou Coastal Restoration', 
-                        agency: 'USACE', 
-                        amount: '$2,400,000', 
-                        compliance: 48, 
-                        footer: 'Due Jul 15' 
-                      },
-                      { 
-                        title: 'Port Maintenance Fleet', 
-                        agency: 'Port Fourchon', 
-                        amount: '$450,000', 
-                        compliance: 12, 
-                        footer: 'Due Sep 15' 
-                      }
-                    ] 
-                  },
-                  { 
-                    id: 'submitted', 
-                    title: 'Bid Submitted', 
-                    dotColor: 'bg-blue-500', 
-                    count: 2, 
-                    cards: [
-                      { 
-                        title: 'Emergency Pier Repair', 
-                        agency: 'Lafourche Parish', 
-                        amount: '$125,000', 
-                        status: 'PENDING', 
-                        statusColor: 'text-blue-600 bg-blue-50 border-blue-200', 
-                        footer: 'Bid May 10' 
-                      },
-                      { 
-                        title: 'Dredge Supply Line', 
-                        agency: 'Grand Isle Port', 
-                        amount: '$85,000', 
-                        status: 'PENDING', 
-                        statusColor: 'text-blue-600 bg-blue-50 border-blue-200', 
-                        footer: 'Bid Feb 28' 
-                      }
-                    ] 
-                  },
-                  { 
-                    id: 'review', 
-                    title: 'Under Review', 
-                    dotColor: 'bg-indigo-500', 
-                    count: 1, 
-                    cards: [
-                      { 
-                        title: 'Marsh Protection Wall', 
-                        agency: 'CPRA', 
-                        amount: '$920,000', 
-                        status: 'INTERVIEW SCHEDULED', 
-                        statusColor: 'text-indigo-600 bg-indigo-50 border-indigo-200', 
-                        footer: 'Board Review' 
-                      }
-                    ] 
-                  },
-                  { 
-                    id: 'awarded', 
-                    title: 'Term Awarded', 
-                    dotColor: 'bg-emerald-500', 
-                    count: 1, 
-                    cards: [
-                      { 
-                        title: 'Dock Safety Lighting', 
-                        agency: 'Port Fourchon', 
-                        amount: '$45,000', 
-                        status: 'AWARDED', 
-                        statusColor: 'text-emerald-600 bg-emerald-50 border-emerald-200', 
-                        hasCheck: true,
-                        footer: 'Awarded Mar 8' 
-                      }
-                    ] 
-                  }
-                ].map((column) => (
+                {trackerColumns.map((column) => (
                   <div key={column.id} className="bg-slate-100/50 rounded-2xl p-3 border border-slate-200/50 min-w-[280px] lg:min-w-[300px] space-y-4">
                     {/* Column Header */}
                     <div className="flex items-center justify-between px-2 pt-1 pb-2">
@@ -1614,29 +2218,31 @@ export default function App() {
                         {column.title}
                       </div>
                       <span className="bg-white border border-slate-200 px-2 py-0.5 rounded-full text-[10px] font-bold text-slate-400 shadow-sm">
-                        {column.count}
+                        {column.cards.length}
                       </span>
                     </div>
 
                     {/* Cards Container */}
                     <div className="space-y-3">
                       {column.cards.map((card, idx) => (
-                        <div 
+                        <button
+                          type="button"
                           key={idx} 
+                          onClick={() => openRfpDetail(card.rfp)}
                           className="bg-white rounded-xl border border-slate-200 p-4 shadow-sm hover:shadow-md transition-all cursor-pointer group"
                         >
                           <div className="space-y-3">
                             <div>
                               <h4 className="font-bold text-sm text-slate-800 leading-tight group-hover:text-emerald-600 transition-colors">
-                                {card.title}
+                                {card.rfp.name}
                               </h4>
                               <p className="text-[10px] text-slate-400 font-medium uppercase mt-1">
-                                {card.agency}
+                                {card.rfp.org}
                               </p>
                             </div>
 
                             <div className="text-lg font-semibold text-emerald-600 tabular-nums">
-                              {card.amount}
+                              {card.rfp.amount}
                             </div>
 
                             {card.compliance !== undefined && (
@@ -1669,7 +2275,7 @@ export default function App() {
                                <span className="text-[10px] font-medium text-slate-400">{card.footer}</span>
                             </div>
                           </div>
-                        </div>
+                        </button>
                       ))}
                     </div>
                   </div>
@@ -1773,14 +2379,14 @@ export default function App() {
       </main>
 
       {/* Floating Chatbot */}
-      <div className="fixed bottom-7 right-7 z-[200]">
+      <div className="fixed bottom-4 right-4 z-[200] sm:bottom-6 sm:right-6">
         <AnimatePresence>
           {isChatOpen && (
             <motion.div 
               initial={{ opacity: 0, y: 20, scale: 0.95 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 20, scale: 0.95 }}
-              className="absolute bottom-20 right-0 w-[360px] bg-white border border-[var(--border)] rounded-[18px] shadow-[var(--shadow-lg)] overflow-hidden flex flex-col"
+              className="absolute bottom-16 right-0 flex max-h-[70vh] w-[min(22rem,calc(100vw-1rem))] flex-col overflow-hidden rounded-[18px] border border-[var(--border)] bg-white shadow-[var(--shadow-lg)] sm:bottom-20 sm:w-[360px]"
             >
               <div className="bg-[var(--green)] p-4 text-white flex justify-between items-center">
                 <div className="flex items-center gap-3">
@@ -1792,7 +2398,7 @@ export default function App() {
                 </div>
                 <button onClick={() => setIsChatOpen(false)}><X size={20} /></button>
               </div>
-              <div className="h-[300px] overflow-y-auto p-4 space-y-4 bg-[var(--bg)]">
+              <div className="h-[300px] overflow-y-auto bg-[var(--bg)] p-4 space-y-4 sm:h-[320px]">
                 <div className="flex gap-2">
                   <div className="w-8 h-8 bg-white rounded-full flex items-center justify-center text-xs shadow-sm">🤖</div>
                   <div className="bg-white border border-[var(--border)] rounded-tr-xl rounded-br-xl rounded-bl-xl p-3 text-xs leading-relaxed max-w-[85%]">
@@ -1831,8 +2437,8 @@ export default function App() {
           )}
         </AnimatePresence>
         <button 
-          onClick={() => setIsChatOpen(!isChatOpen)}
-          className="w-14 h-14 bg-[var(--green)] text-white rounded-full flex items-center justify-center text-2xl shadow-[0_8px_24px_rgba(26,158,94,0.4)] hover:scale-110 transition-transform z-[201]"
+          onClick={() => setIsChatOpen((open) => !open)}
+          className="z-[201] flex h-12 w-12 items-center justify-center rounded-full bg-[var(--green)] text-2xl text-white shadow-[0_8px_24px_rgba(26,158,94,0.4)] transition-transform hover:scale-[1.03] sm:h-14 sm:w-14"
         >
           {isChatOpen ? <X size={24} /> : '🤖'}
         </button>
@@ -1884,13 +2490,18 @@ export default function App() {
               <p className="text-sm text-[var(--text2)]">These verified Lafourche businesses have recently won federal or state subcontracts. Ask them how they handled SAM.gov validation.</p>
               <div className="space-y-3">
                 {[
-                  { name: 'Marcus Rivera', biz: 'Bayou Steel Works, Golden Meadow LA', won: 'Won $400K USACE Subcontract · 2024', color: 'from-purple-500 to-blue-500', initial: 'MR' },
-                  { name: 'Priya Sharma', biz: 'Port Logistics LLC, Galliano LA', won: 'Won $1.2M Port Fourchon Contract · 2023', color: 'from-green-500 to-emerald-600', initial: 'PS' },
-                  { name: 'Deja Morrison', biz: 'Fourchon Marine Services, Larose LA', won: 'Won $850K Parish Infrastructure · 2024', color: 'from-yellow-400 to-orange-500', initial: 'DM' },
+                  { name: 'Marcus Rivera', biz: 'Bayou Steel Works, Golden Meadow LA', won: 'Won $400K USACE Subcontract · 2024' },
+                  { name: 'Priya Sharma', biz: 'Port Logistics LLC, Galliano LA', won: 'Won $1.2M Port Fourchon Contract · 2023' },
+                  { name: 'Deja Morrison', biz: 'Fourchon Marine Services, Larose LA', won: 'Won $850K Parish Infrastructure · 2024' },
                 ].map((winner, i) => (
                   <div key={i} className="flex items-center gap-4 p-4 border border-[var(--border)] rounded-xl hover:border-[var(--green)] hover:bg-[var(--green-light)] cursor-pointer transition-all group">
-                    <div className={`w-12 h-12 rounded-full overflow-hidden shadow-sm bg-gradient-to-br ${winner.color} flex items-center justify-center text-white font-bold text-lg`}>
-                      {winner.initial}
+                    <div className="h-12 w-12 overflow-hidden rounded-full border border-white shadow-sm">
+                      <img
+                        src={getProfilePhoto(winner.name)}
+                        alt={winner.name}
+                        className="h-full w-full object-cover"
+                        loading="lazy"
+                      />
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
@@ -2321,12 +2932,12 @@ export default function App() {
         )}
 
         {isSupportOpen && (
-          <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-[300] flex items-center justify-center p-6" onClick={() => setIsSupportOpen(null)}>
+          <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-[300] flex items-center justify-center p-4 sm:p-6" onClick={() => setIsSupportOpen(false)}>
             <motion.div 
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white rounded-[18px] p-8 max-w-[500px] w-full shadow-2xl space-y-6 text-center"
+              className="w-full max-w-[500px] space-y-6 rounded-[18px] bg-white p-6 text-center shadow-2xl sm:p-8"
               onClick={e => e.stopPropagation()}
             >
               <div className="w-16 h-16 bg-[var(--green-light)] text-[var(--green)] rounded-full flex items-center justify-center mx-auto">

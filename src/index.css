@@ -35,6 +35,11 @@
     color: var(--text);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  #root {
+    min-height: 100vh;
   }
 
   h1, h2, h3, h4, .display-font {
@@ -44,15 +49,15 @@
 
 @layer components {
   .btn-primary {
-    @apply bg-[var(--green)] text-white px-6 py-3 rounded-[8px] font-semibold transition-all duration-200 hover:translate-y-[-1px] hover:shadow-[0_4px_12px_rgba(26,158,94,0.3)];
+    @apply bg-[var(--green)] text-white px-6 py-3 rounded-[8px] font-semibold transition-[background-color,box-shadow,transform] duration-200 hover:shadow-[0_4px_12px_rgba(26,158,94,0.3)];
   }
 
   .btn-secondary {
-    @apply border border-[var(--border)] bg-white text-[var(--text2)] px-6 py-3 rounded-[8px] font-semibold transition-all duration-200 hover:bg-[var(--bg2)];
+    @apply border border-[var(--border)] bg-white text-[var(--text2)] px-6 py-3 rounded-[8px] font-semibold transition-[background-color,border-color,box-shadow] duration-200 hover:bg-[var(--bg2)];
   }
 
   .card {
-    @apply bg-white border border-[var(--border)] rounded-[var(--radius)] shadow-[var(--shadow)] p-6 transition-all duration-200;
+    @apply bg-white border border-[var(--border)] rounded-[var(--radius)] shadow-[var(--shadow)] p-6 transition-[border-color,box-shadow] duration-200;
   }
 
   .badge {
@@ -105,4 +110,15 @@
 
 .animate-modal-in {
   animation: modalIn 0.22s ease forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
