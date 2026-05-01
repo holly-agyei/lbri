@@ -272,7 +272,7 @@ interface ChatMessage {
 
 // --- Mock Data ---
 const INITIAL_PROFILE: BusinessProfile = {
-  founderName: "David Holy",
+  founderName: "Holy Agyei",
   businessName: "Bayou Marine Fabrication LLC",
   businessType: "Marine Construction & Fabrication",
   location: "Lafourche Parish, Louisiana",
