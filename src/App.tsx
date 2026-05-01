@@ -77,7 +77,7 @@ const RFP_ICONS: Record<string, any> = {
 const FALLBACK_CARD_IMAGE = 'https://images.unsplash.com/photo-1718314786551-798f1398a7b1?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8c2hpcHlhcmR8ZW58MHx8MHx8fDA%3D&ixlib=rb-4.1.0&q=60&w=3000';
 
 const PROFILE_PHOTOS: Record<string, string> = {
-  'David Holy': 'https://randomuser.me/api/portraits/med/men/75.jpg',
+  'Holly Agyei': 'https://randomuser.me/api/portraits/med/men/75.jpg',
   'Bayou Marine Fabrication LLC': 'https://randomuser.me/api/portraits/med/men/75.jpg',
   'Thibodaux Construction LLC': 'https://randomuser.me/api/portraits/med/men/52.jpg',
   'Gulf Coast Electric LLC': 'https://randomuser.me/api/portraits/med/men/44.jpg',
@@ -272,7 +272,7 @@ interface ChatMessage {
 
 // --- Mock Data ---
 const INITIAL_PROFILE: BusinessProfile = {
-  founderName: "Holy Agyei",
+  founderName: "Holly Agyei",
   businessName: "Bayou Marine Fabrication LLC",
   businessType: "Marine Construction & Fabrication",
   location: "Lafourche Parish, Louisiana",
@@ -293,8 +293,8 @@ const INITIAL_PROFILE: BusinessProfile = {
 };
 
 const normalizeProfile = (profile: BusinessProfile): BusinessProfile =>
-  profile.founderName === "David Holy"
-    ? { ...profile, founderName: "Holy Agyei" }
+  profile.founderName === "David Holy" || profile.founderName === "Holy Agyei"
+    ? { ...profile, founderName: "Holly Agyei" }
     : profile;
 
 const RFPS = [
