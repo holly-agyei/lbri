@@ -292,6 +292,11 @@ const INITIAL_PROFILE: BusinessProfile = {
   }
 };
 
+const normalizeProfile = (profile: BusinessProfile): BusinessProfile =>
+  profile.founderName === "David Holy"
+    ? { ...profile, founderName: "Holy Agyei" }
+    : profile;
+
 const RFPS = [
   { 
     id: '1', 
@@ -611,7 +616,12 @@ export default function App() {
         // Load profile from localStorage
         const savedProfile = localStorage.getItem(`profile_${u.uid}`);
         if (savedProfile) {
-          setProfile(JSON.parse(savedProfile));
+          const parsedProfile = JSON.parse(savedProfile) as BusinessProfile;
+          const normalizedProfile = normalizeProfile(parsedProfile);
+          setProfile(normalizedProfile);
+          if (normalizedProfile.founderName !== parsedProfile.founderName) {
+            localStorage.setItem(`profile_${u.uid}`, JSON.stringify(normalizedProfile));
+          }
         } else {
           localStorage.setItem(`profile_${u.uid}`, JSON.stringify(INITIAL_PROFILE));
           setProfile(INITIAL_PROFILE);
